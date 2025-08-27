@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZakariaSaid.dev</title>
+    <script>
+      // Default to dark mode unless the user has explicitly chosen otherwise
+      (function() {
+        try {
+          var stored = localStorage.getItem('theme');
+          var shouldDark = stored ? stored === 'dark' : true; // default = dark
+          document.documentElement.classList.toggle('dark', shouldDark);
+        } catch (e) {
+          // if storage is blocked, still default to dark
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
